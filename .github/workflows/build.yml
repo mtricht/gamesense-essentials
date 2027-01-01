@@ -38,6 +38,16 @@ jobs:
         shell: pwsh
         run: .\gradlew.bat build
 
+      - name: Build portable Windows application
+        shell: pwsh
+        run: .\gradlew.bat jpackageImage
+
+      - name: Upload portable Windows application
+        uses: actions/upload-artifact@v4
+        with:
+          name: gamesense-essentials-mystify-portable
+          path: build/jpackage/**
+
       - name: Upload application JAR
         uses: actions/upload-artifact@v4
         with:
