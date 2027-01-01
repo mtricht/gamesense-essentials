@@ -9,6 +9,7 @@ This programs adds the following to your SteelSeries OLED screen:
 - Volume slider
 - Now playing artist and song for:
   - Spotify
+  - Mystify (Windows SMTC; artist and title only)
   - iTunes
   - Qobuz
   - [TIDAL](https://tidal.com/)
