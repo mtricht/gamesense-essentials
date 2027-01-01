@@ -25,10 +25,11 @@ class DataFetcher() {
 
     fun getCurrentSong(): String? {
         return arrayOf(
+            MystifyMediaProvider.getCurrentSong(),
             getPotentialSong(),
             getiTunesSong(),
             getYoutubeSong()
-        ).firstOrNull(String::isNotBlank)
+        ).firstOrNull { !it.isNullOrBlank() }
     }
 
     private fun getPotentialSong(): String {

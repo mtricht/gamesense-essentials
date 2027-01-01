@@ -1,0 +1,55 @@
+name: Build GameSense Essentials - Mystify Edition
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches: [master, "feature/**"]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build Windows SMTC bridge
+        run: cargo build --release --manifest-path native/smtc-jni/Cargo.toml
+
+      - name: Package native bridge
+        shell: pwsh
+        run: Copy-Item native/smtc-jni/target/release/gamesense_smtc.dll src/main/resources/gamesense_smtc.dll
+
+      - name: Build application
+        shell: pwsh
+        run: .\gradlew.bat build
+
+      - name: Build portable Windows application
+        shell: pwsh
+        run: .\gradlew.bat jpackageImage
+
+      - name: Upload portable Windows application
+        uses: actions/upload-artifact@v4
+        with:
+          name: gamesense-essentials-mystify-portable
+          path: build/jpackage/**
+
+      - name: Upload application JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: gamesense-essentials-mystify
+          path: build/libs/*.jar
