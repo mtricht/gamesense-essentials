@@ -25,6 +25,7 @@ class DataFetcher() {
 
     fun getCurrentSong(): String? {
         return arrayOf(
+            MystifyMediaProvider.getCurrentSong(),
             getPotentialSong(),
             getiTunesSong(),
             getYoutubeSong()
