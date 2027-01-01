@@ -20,7 +20,9 @@ object MystifyMediaProvider {
         try {
             val library = javaClass.getResourceAsStream("/gamesense_smtc.dll") ?: return
             val extracted = Files.createTempFile("gamesense-smtc-", ".dll")
-            library.use { input -> Files.newOutputStream(extracted).use(input::copyTo) }
+            library.use { input ->
+                Files.newOutputStream(extracted).use { output -> input.copyTo(output) }
+            }
             extracted.toFile().deleteOnExit()
             System.load(extracted.toAbsolutePath().toString())
             nativeLoaded = true
