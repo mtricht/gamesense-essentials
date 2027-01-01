@@ -7,7 +7,7 @@ import java.nio.file.Files
  * detection remains the fallback for every other supported music player.
  */
 object MystifyMediaProvider {
-    private const val PLAYBACK_STATUS_PLAYING = 3
+    private const val PLAYBACK_STATUS_PLAYING = 4
     private val delimiter = '\u001f'
     @Volatile private var loadAttempted = false
     @Volatile private var nativeLoaded = false
