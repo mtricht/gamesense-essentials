@@ -29,7 +29,7 @@ class DataFetcher() {
             getPotentialSong(),
             getiTunesSong(),
             getYoutubeSong()
-        ).firstOrNull(String::isNotBlank)
+        ).firstOrNull { !it.isNullOrBlank() }
     }
 
     private fun getPotentialSong(): String {
